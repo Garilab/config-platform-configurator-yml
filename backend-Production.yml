@@ -1,12 +1,13 @@
 Spring:
   Application:
     Name: backend
-ConnectionStrings:
-  Core: data source=prd.sytes.net;User ID=sa;Password=123456;Connection Timeout=30;Pooling=true;Initial
-    Catalog=CORE;Application Name=CORE;Encrypt=False;TrustServerCertificate=False;
+SqlServerSettings:
+  Core: data source=AKP-AGARITAR1\SQLEXPRESS;User ID=Core;Password=Abc..123;Connection Timeout=30;Pooling=true;Initial Catalog=CORE;Application Name=CORE;Encrypt=False;TrustServerCertificate=False;
+
 MongoDbSettings:
-  ConnectionString: mongodb+srv://admin:Abc..123@app.ibzpm.mongodb.net/core?retryWrites=true&w=majority
-  DatabaseName: app
+  ConnectionString: mongodb+srv://core:Abc..123@app.ibzpm.mongodb.net/core?retryWrites=true&w=majority
+  DatabaseName: Core
+
 rabbit:
   RabbitMqUri: amqp://admin:Abc..123@rabbitmq:5672/core
   ConnectionName: core
@@ -14,7 +15,7 @@ rabbit:
 ProviderSettings:
   Hacienda:
     BaseUrl: https://idp.comprobanteselectronicos.go.cr
-    TokenController: "/auth/realms/rut-stag/protocol/openid-connect/token"
+    TokenController: /auth/realms/rut-stag/protocol/openid-connect/token
     ClientId: api-stag
     Username: cpf-01-1555-0985@stag.comprobanteselectronicos.go.cr
     Password: Aa#i%EI|VZV:>=Yo_3Fx
@@ -30,12 +31,12 @@ Serilog:
       System.Net.Http.HttpClient: Information
       Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware: Error
   WriteTo:
-  - Name: Console
-    Args:
-      theme: Serilog.Sinks.SystemConsole.Themes.AnsiConsoleTheme::Code, Serilog.Sinks.Console
-      outputTemplate: "[{Timestamp:yyyy-MM-dd}][{Timestamp:HH:mm:ss}][{Level:u3}]{Message:lj}<s:{SourceContext}>{NewLine}{Exception}"
+    - Name: Console
+      Args:
+        theme: Serilog.Sinks.SystemConsole.Themes.AnsiConsoleTheme::Code, Serilog.Sinks.Console
+        outputTemplate: "[{Timestamp:yyyy-MM-dd}][{Timestamp:HH:mm:ss}][{Level:u3}]{Message:lj}<s:{SourceContext}>{NewLine}{Exception}"
   Enrich:
-  - FromLogContext
-  - WithMachineName
+    - FromLogContext
+    - WithMachineName
   Properties:
     ApplicationName: backend-api
