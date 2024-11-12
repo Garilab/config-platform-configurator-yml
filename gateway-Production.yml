@@ -19,6 +19,16 @@ Routes:
   - POST
   - PUT
   - GET
+- DownstreamPathTemplate: "/api/v{version}/Security/SignUp"
+  DownstreamScheme: http
+  DownstreamHostAndPorts:
+  - Host: backend.app.svc.cluster.local
+    Port: 80
+  UpstreamPathTemplate: "/api/v{version}/Security/SignUp"
+  UpstreamHttpMethod:
+  - POST
+  - PUT
+  - GET
 - DownstreamPathTemplate: "/api/v{version}/Invoice/Token"
   DownstreamScheme: http
   DownstreamHostAndPorts:
