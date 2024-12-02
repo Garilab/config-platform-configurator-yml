@@ -19,16 +19,6 @@ serilog:
   Properties:
     ApplicationName: Gateway-Api
 Routes:
-- DownstreamPathTemplate: "/echo"
-  DownstreamScheme: http
-  DownstreamHostAndPorts:
-  - Host: backend.app.svc.cluster.local
-    Port: 80
-  UpstreamPathTemplate: "/echo"
-  UpstreamHttpMethod:
-  - POST
-  - PUT
-  - GET
 - DownstreamPathTemplate: "/api/v{version}/Security/Auth"
   DownstreamScheme: http
   DownstreamHostAndPorts:
