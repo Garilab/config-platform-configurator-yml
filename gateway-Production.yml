@@ -1,3 +1,23 @@
+serilog:
+  MinimumLevel:
+    Default: Information
+    Override:
+      Microsoft: Warning
+      System: Information
+      Microsoft.Hosting.Lifetime: Information
+      System.Net.Http.HttpClient: Information
+      Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware: Information
+      Microsoft.AspNetCore.Authentication: Information
+  WriteTo:
+    - Name: Console
+      Args:
+        theme: "Serilog.Sinks.SystemConsole.Themes.AnsiConsoleTheme::Code, Serilog.Sinks.Console"
+        outputTemplate: "[{Timestamp:HH:mm:ss}] [{Level:u3}] {Message:lj} <s:{SourceContext}>{NewLine}{Exception}"
+  Enrich:
+    - FromLogContext
+    - WithMachineName
+  Properties:
+    ApplicationName: Gateway-Api
 Routes:
 - DownstreamPathTemplate: "/echo"
   DownstreamScheme: http
