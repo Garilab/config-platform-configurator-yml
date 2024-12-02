@@ -1,63 +1,42 @@
-serilog:
-  MinimumLevel:
-    Default: Information
-    Override:
-      Microsoft: Warning
-      System: Information
-      Microsoft.Hosting.Lifetime: Information
-      System.Net.Http.HttpClient: Information
-      Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware: Information
-      Microsoft.AspNetCore.Authentication: Information
-  WriteTo:
-    - Name: Console
-      Args:
-        theme: "Serilog.Sinks.SystemConsole.Themes.AnsiConsoleTheme::Code, Serilog.Sinks.Console"
-        outputTemplate: "[{Timestamp:HH:mm:ss}] [{Level:u3}] {Message:lj} <s:{SourceContext}>{NewLine}{Exception}"
-  Enrich:
-    - FromLogContext
-    - WithMachineName
-  Properties:
-    ApplicationName: Gateway-Api
-ocelot:   
-  Routes:
-  - DownstreamPathTemplate: "/echo"
-    DownstreamScheme: http
-    DownstreamHostAndPorts:
-    - Host: backend.app.svc.cluster.local
-      Port: 80
-    UpstreamPathTemplate: "/echo"
-    UpstreamHttpMethod:
-    - POST
-    - PUT
-    - GET
-  - DownstreamPathTemplate: "/api/v{version}/Security/Auth"
-    DownstreamScheme: http
-    DownstreamHostAndPorts:
-    - Host: backend.app.svc.cluster.local
-      Port: 80
-    UpstreamPathTemplate: "/api/v{version}/Security/Auth"
-    UpstreamHttpMethod:
-    - POST
-    - PUT
-    - GET
-  - DownstreamPathTemplate: "/api/v{version}/Security/SignUp"
-    DownstreamScheme: http
-    DownstreamHostAndPorts:
-    - Host: backend.app.svc.cluster.local
-      Port: 80
-    UpstreamPathTemplate: "/api/v{version}/Security/SignUp"
-    UpstreamHttpMethod:
-    - POST
-    - PUT
-    - GET
-  - DownstreamPathTemplate: "/api/v{version}/Invoice/Token"
-    DownstreamScheme: http
-    DownstreamHostAndPorts:
-    - Host: backend.app.svc.cluster.local
-      Port: 80
-    UpstreamPathTemplate: "/api/v{version}/Invoice/Token"
-    UpstreamHttpMethod:
-    - POST
-    - PUT
-    - GET
-  GlobalConfiguration: {}
+Routes:
+- DownstreamPathTemplate: "/echo"
+  DownstreamScheme: http
+  DownstreamHostAndPorts:
+  - Host: backend.app.svc.cluster.local
+    Port: 80
+  UpstreamPathTemplate: "/echo"
+  UpstreamHttpMethod:
+  - POST
+  - PUT
+  - GET
+- DownstreamPathTemplate: "/api/v{version}/Security/Auth"
+  DownstreamScheme: http
+  DownstreamHostAndPorts:
+  - Host: backend.app.svc.cluster.local
+    Port: 80
+  UpstreamPathTemplate: "/api/v{version}/Security/Auth"
+  UpstreamHttpMethod:
+  - POST
+  - PUT
+  - GET
+- DownstreamPathTemplate: "/api/v{version}/Security/SignUp"
+  DownstreamScheme: http
+  DownstreamHostAndPorts:
+  - Host: backend.app.svc.cluster.local
+    Port: 80
+  UpstreamPathTemplate: "/api/v{version}/Security/SignUp"
+  UpstreamHttpMethod:
+  - POST
+  - PUT
+  - GET
+- DownstreamPathTemplate: "/api/v{version}/Invoice/Token"
+  DownstreamScheme: http
+  DownstreamHostAndPorts:
+  - Host: backend.app.svc.cluster.local
+    Port: 80
+  UpstreamPathTemplate: "/api/v{version}/Invoice/Token"
+  UpstreamHttpMethod:
+  - POST
+  - PUT
+  - GET
+GlobalConfiguration: {}
