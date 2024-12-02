@@ -1,6 +1,6 @@
 serilog:
   MinimumLevel:
-    Default: Information
+    Default: Debug
     Override:
       Microsoft: Warning
       System: Information
