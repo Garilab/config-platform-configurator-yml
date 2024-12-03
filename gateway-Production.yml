@@ -59,4 +59,14 @@ Routes:
   - POST
   - PUT
   - GET
+- DownstreamPathTemplate: "/api/v{version}/Invoice/Send"
+  DownstreamScheme: http
+  DownstreamHostAndPorts:
+  - Host: backend.app.svc.cluster.local
+    Port: 80
+  UpstreamPathTemplate: "/api/v{version}/Invoice/Send"
+  UpstreamHttpMethod:
+  - POST
+  - PUT
+  - GET
 GlobalConfiguration: {}
