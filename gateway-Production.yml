@@ -17,7 +17,7 @@ serilog:
     - FromLogContext
     - WithMachineName
   Properties:
-    ApplicationName: Gateway-Api
+    ApplicationName: Gateway
 Routes:
 - DownstreamPathTemplate: "/echo"
   DownstreamScheme: http
@@ -25,46 +25,6 @@ Routes:
   - Host: backend.app.svc.cluster.local
     Port: 80
   UpstreamPathTemplate: "/echo"
-  UpstreamHttpMethod:
-  - POST
-  - PUT
-  - GET
-- DownstreamPathTemplate: "/api/v{version}/Security/Auth"
-  DownstreamScheme: http
-  DownstreamHostAndPorts:
-  - Host: backend.app.svc.cluster.local
-    Port: 80
-  UpstreamPathTemplate: "/api/v{version}/Security/Auth"
-  UpstreamHttpMethod:
-  - POST
-  - PUT
-  - GET
-- DownstreamPathTemplate: "/api/v{version}/Security/SignUp"
-  DownstreamScheme: http
-  DownstreamHostAndPorts:
-  - Host: backend.app.svc.cluster.local
-    Port: 80
-  UpstreamPathTemplate: "/api/v{version}/Security/SignUp"
-  UpstreamHttpMethod:
-  - POST
-  - PUT
-  - GET
-- DownstreamPathTemplate: "/api/v{version}/Invoice/Token"
-  DownstreamScheme: http
-  DownstreamHostAndPorts:
-  - Host: backend.app.svc.cluster.local
-    Port: 80
-  UpstreamPathTemplate: "/api/v{version}/Invoice/Token"
-  UpstreamHttpMethod:
-  - POST
-  - PUT
-  - GET
-- DownstreamPathTemplate: "/api/v{version}/Invoice/Send"
-  DownstreamScheme: http
-  DownstreamHostAndPorts:
-  - Host: backend.app.svc.cluster.local
-    Port: 80
-  UpstreamPathTemplate: "/api/v{version}/Invoice/Send"
   UpstreamHttpMethod:
   - POST
   - PUT

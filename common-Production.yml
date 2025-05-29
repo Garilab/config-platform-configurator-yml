@@ -1,0 +1,31 @@
+Spring:
+  Application:
+    Name: common
+Jwt:
+  Key: "EstaEsUnaClaveSecretaSuperSegura123!"
+  Issuer: "MiTiendaWeb"
+  Audience: "MiTiendaWebCliente"
+
+ConnectionStrings:
+  DefaultConnection: "Server=4.153.22.236;Database=CORE;User Id=sa;Password=Abc..1234567890;Connection Timeout=30;Pooling=true;Application Name=Common;Encrypt=False;TrustServerCertificate=True;"
+
+Serilog:
+  MinimumLevel:
+    Default: Debug
+    Override:
+      Microsoft: Warning
+      System: Information
+      Microsoft.Hosting.Lifetime: Information
+      System.Net.Http.HttpClient: Information
+      Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware: Information
+      Microsoft.AspNetCore.Authentication: Information
+  WriteTo:
+    - Name: Console
+      Args:
+        theme: "Serilog.Sinks.SystemConsole.Themes.AnsiConsoleTheme::Code, Serilog.Sinks.Console"
+        outputTemplate: "[{Timestamp:HH:mm:ss}] [{Level:u3}] {Message:lj} <s:{SourceContext}>{NewLine}{Exception}"
+  Enrich:
+    - FromLogContext
+    - WithMachineName
+  Properties:
+    ApplicationName: Common
