@@ -22,7 +22,17 @@ Routes:
 - DownstreamPathTemplate: "/echo"
   DownstreamScheme: http
   DownstreamHostAndPorts:
-  - Host: backend.app.svc.cluster.local
+  - Host: common.app.svc.cluster.local
+    Port: 80
+  UpstreamPathTemplate: "/echo"
+  UpstreamHttpMethod:
+  - POST
+  - PUT
+  - GET
+- DownstreamPathTemplate: "/auth/{everithing}"
+  DownstreamScheme: http
+  DownstreamHostAndPorts:
+  - Host: common.app.svc.cluster.local
     Port: 80
   UpstreamPathTemplate: "/echo"
   UpstreamHttpMethod:
