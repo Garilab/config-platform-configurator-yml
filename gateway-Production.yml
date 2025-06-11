@@ -29,12 +29,12 @@ Routes:
   - POST
   - PUT
   - GET
-- DownstreamPathTemplate: "/auth/{everithing}"
+- DownstreamPathTemplate: "/api/v1/auth/{everithing}"
   DownstreamScheme: http
   DownstreamHostAndPorts:
   - Host: common.app.svc.cluster.local
     Port: 80
-  UpstreamPathTemplate: "/auth/{everithing}"
+  UpstreamPathTemplate: "/api/v1/auth/{everithing}"
   UpstreamHttpMethod:
   - POST
   - PUT
