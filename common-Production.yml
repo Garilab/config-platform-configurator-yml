@@ -7,7 +7,7 @@ Jwt:
   Audience: "MiTiendaWebCliente"
 
 ConnectionStrings:
-  DefaultConnection: "Server=4.153.22.236;Database=CORE;User Id=sa;Password=Abc..1234567890;Connection Timeout=30;Pooling=true;Application Name=Common;Encrypt=False;TrustServerCertificate=True;"
+  DefaultConnection: "Server=sqlserver-service.default.svc.cluster.local;Database=CORE;User Id=sa;Password=Abc..1234567890;Connection Timeout=30;Pooling=true;Application Name=Common;Encrypt=False;TrustServerCertificate=True;"
 
 Serilog:
   MinimumLevel:
