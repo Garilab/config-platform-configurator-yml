@@ -34,7 +34,7 @@ Routes:
   DownstreamHostAndPorts:
   - Host: common.app.svc.cluster.local
     Port: 80
-  UpstreamPathTemplate: "/echo"
+  UpstreamPathTemplate: "/auth/{everithing}"
   UpstreamHttpMethod:
   - POST
   - PUT
