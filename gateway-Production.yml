@@ -19,12 +19,12 @@ serilog:
   Properties:
     ApplicationName: Gateway
 Routes:
-- DownstreamPathTemplate: "/echo"
+- DownstreamPathTemplate: "/api/v1/echo"
   DownstreamScheme: http
   DownstreamHostAndPorts:
   - Host: common.app.svc.cluster.local
     Port: 80
-  UpstreamPathTemplate: "/echo"
+  UpstreamPathTemplate: "/api/v1/echo"
   UpstreamHttpMethod:
   - POST
   - PUT
