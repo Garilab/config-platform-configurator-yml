@@ -3,10 +3,8 @@ Spring:
     Name: healthcheck
 HealthChecks-UI:
   HealthChecks:
-    - Name: Config Server
-      Uri: http://configserver.app.svc.cluster.local/actuator/health
     - Name: Common Service
-      Uri: http://common.app.svc.cluster.local/actuator/health
+      Uri: http://common.app.svc.cluster.local/health
   EvaluationTimeOnSeconds: 10
   MaximumHistoryEntriesPerEndpoint: 60
   HealthCheckDatabaseConnectionString: null
