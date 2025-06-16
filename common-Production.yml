@@ -20,7 +20,7 @@ Serilog:
       System.Net.Http.HttpClient: Information
       Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware: Information
       Microsoft.AspNetCore.Authentication: Information
-      System.Net.Http.HttpClient.SpringConfigServerHealthCheck.ClientHandler: Error
+      System.Net.Http.HttpClient.SpringConfigServerHealthCheck: Error
   WriteTo:
     - Name: Console
       Args:
