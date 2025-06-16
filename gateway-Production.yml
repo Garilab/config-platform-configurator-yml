@@ -40,4 +40,14 @@ Routes:
   - POST
   - PUT
   - GET
+- DownstreamPathTemplate: "/dashboard"
+  DownstreamScheme: http
+  DownstreamHostAndPorts:
+  - Host: healthcheck.app.svc.cluster.local
+    Port: 80
+  UpstreamPathTemplate: "/dashboard"
+  UpstreamHttpMethod:
+  - POST
+  - PUT
+  - GET
 GlobalConfiguration: {}
