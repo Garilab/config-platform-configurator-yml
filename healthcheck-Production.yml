@@ -7,6 +7,8 @@ HealthChecks-UI:
   HealthChecks:
     - Name: Common Service
       Uri: http://common.app.svc.cluster.local/health
+    - Name: Gateway Service
+      Uri: http://gateway.app.svc.cluster.local/health
   EvaluationTimeOnSeconds: 10
   MaximumHistoryEntriesPerEndpoint: 60
   HealthCheckDatabaseConnectionString: null
