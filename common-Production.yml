@@ -5,6 +5,7 @@ Jwt:
   Key: "EstaEsUnaClaveSecretaSuperSegura123!"
   Issuer: "MiTiendaWeb"
   Audience: "MiTiendaWebCliente"
+  ExpirationInMinutes: 60
 CommonSettings:
   Gateway: https://gatewayapp.sytes.net
 ConnectionStrings:
