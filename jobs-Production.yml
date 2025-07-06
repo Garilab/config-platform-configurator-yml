@@ -19,7 +19,7 @@ RabbitMqSettings:
 Schedules:
   - Id: DefaultJob
     Schedule: "*/50 * * ? * *"
-    Enable: true
+    Enable: false
     Environments:
       - PRD
     Countries:
