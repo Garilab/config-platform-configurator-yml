@@ -6,7 +6,7 @@ Environments:
     Tenant: "123"
 RabbitMqSettings:
   VirtualHosts:
-    - RabbitMqUri: amqp://user:Abc..123@rabbitmq.app.svc.cluster.local:15672/app
+    - RabbitMqUri: amqp://user:Abc..123@rabbitmq.app.svc.cluster.local:5672/app
       ConnectionName: jobs-worker
       Routes:
         - Process: Email
