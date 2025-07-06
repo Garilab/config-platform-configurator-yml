@@ -1,0 +1,46 @@
+Spring:
+  Application:
+    Name: jobs-worker
+Environments:
+  - key: PRD
+    Tenant: "123"
+RabbitMqSettings:
+  VirtualHosts:
+    - RabbitMqUri: amqp://user:Abc..123@rabbitmq.app.svc.cluster.local:15672/app
+      ConnectionName: jobs-worker
+      Routes:
+        - Process: Email
+          Exchange: notification
+          RoutingKey: notification.email.*
+          Type: topic
+          Queue: notification.email
+          Enable: true
+          Producer: false
+Schedules:
+  - Id: DefaultJob
+    Schedule: "*/50 * * ? * *"
+    Enable: true
+    Environments:
+      - PRD
+    Countries:
+      - cr
+Serilog:
+  MinimumLevel:
+    Default: Debug
+    Override:
+      Microsoft: Warning
+      System: Information
+      Microsoft.Hosting.Lifetime: Information
+      System.Net.Http.HttpClient: Information
+      Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware: Error
+      Microsoft.EntityFrameworkCore: Error
+  WriteTo:
+    - Name: Console
+      Args:
+        theme: "Serilog.Sinks.SystemConsole.Themes.AnsiConsoleTheme::Code, Serilog.Sinks.Console"
+        outputTemplate: "[{Timestamp:yyyy-MM-dd}][{Timestamp:HH:mm:ss}][{Level:u3}]{Message:lj}<s:{SourceContext}>{NewLine}{Exception}"
+  Enrich:
+    - FromLogContext
+    - WithMachineName
+  Properties:
+    ApplicationName: jobs-worker
