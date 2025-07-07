@@ -13,6 +13,18 @@ CommonSettings:
 ConnectionStrings:
   CoreConnection: "Server=sqlserver-service.default.svc.cluster.local;Database=CORE;User Id=sa;Password=Abc..1234567890;Connection Timeout=30;Pooling=true;Application Name=Common;Encrypt=False;TrustServerCertificate=True;"
   MongoDb: mongodb+srv://core:Abc..123@app.ibzpm.mongodb.net/core?retryWrites=true&w=majority
+RabbitMqSettings:
+  VirtualHosts:
+    - RabbitMqUri: amqp://user:Abc..123@rabbitmq.app.svc.cluster.local:5672/app
+      ConnectionName: jobs-worker
+      Routes:
+        - Process: Email
+          Exchange: notification
+          RoutingKey: notification.email.*
+          Type: topic
+          Queue: notification.email
+          Enable: true
+          Producer: true
 Serilog:
   MinimumLevel:
     Default: Debug
