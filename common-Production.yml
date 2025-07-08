@@ -27,7 +27,7 @@ RabbitMqSettings:
           Producer: true
 Serilog:
   MinimumLevel:
-    Default: Debug
+    Default: Information
     Override:
       Microsoft: Warning
       System: Information
@@ -35,9 +35,10 @@ Serilog:
       System.Net.Http.HttpClient: Information
       Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware: Information
       Microsoft.AspNetCore.Authentication: Information
-      System.Net.Http.HttpClient.SpringConfigServerHealthCheck: Warning
-      Microsoft.Extensions.Diagnostics.HealthChecks: Warning
-      System.Net.Http.HttpClient.SpringConfigServerHealthCheck.ClientHandler: Warning
+      System.Net.Http.HttpClient.SpringConfigServerHealthCheck: Error
+      Microsoft.Extensions.Diagnostics.HealthChecks: Error
+      System.Net.Http.HttpClient.SpringConfigServerHealthCheck.ClientHandler: Error
+      System.Net.Http.HttpClient.SpringConfigServerHealthCheck.LogicalHandler: Error
       Microsoft.EntityFrameworkCore.Database.Command: Warning
       Microsoft.AspNetCore: Warning
   WriteTo:
