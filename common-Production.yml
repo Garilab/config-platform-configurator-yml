@@ -35,7 +35,8 @@ Serilog:
       System.Net.Http.HttpClient: Information
       Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware: Information
       Microsoft.AspNetCore.Authentication: Information
-      System.Net.Http.HttpClient.SpringConfigServerHealthCheck: Error
+      System.Net.Http.HttpClient.SpringConfigServerHealthCheck: Warning
+      Microsoft.Extensions.Diagnostics.HealthChecks: Warning
       Microsoft.EntityFrameworkCore.Database.Command: Warning
       Microsoft.AspNetCore: Warning
   WriteTo:
