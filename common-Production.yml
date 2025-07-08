@@ -32,11 +32,12 @@ Serilog:
       Microsoft: Warning
       System: Information
       Microsoft.Hosting.Lifetime: Information
-      System.Net.Http.HttpClient: Warning
-      Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware: Information
-      Microsoft.AspNetCore.Authentication: Information
-      Microsoft.EntityFrameworkCore.Database.Command: Warning
       Microsoft.AspNetCore: Warning
+      Microsoft.EntityFrameworkCore.Database.Command: Warning
+      System.Net.Http.HttpClient: Warning
+      System.Net.Http.HttpClient.SpringConfigServerHealthCheck: Error
+      System.Net.Http.HttpClient.SpringConfigServerHealthCheck.ClientHandler: Error
+      System.Net.Http.HttpClient.SpringConfigServerHealthCheck.LogicalHandler: Error
   WriteTo:
     - Name: Console
       Args:
