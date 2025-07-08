@@ -37,6 +37,7 @@ Serilog:
       Microsoft.AspNetCore.Authentication: Information
       System.Net.Http.HttpClient.SpringConfigServerHealthCheck: Warning
       Microsoft.Extensions.Diagnostics.HealthChecks: Warning
+      System.Net.Http.HttpClient.SpringConfigServerHealthCheck.ClientHandler: Warning
       Microsoft.EntityFrameworkCore.Database.Command: Warning
       Microsoft.AspNetCore: Warning
   WriteTo:
