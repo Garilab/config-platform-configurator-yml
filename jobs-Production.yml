@@ -34,6 +34,7 @@ Serilog:
       System.Net.Http.HttpClient: Information
       Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware: Error
       Microsoft.EntityFrameworkCore: Error
+      Quartz.Core.QuartzSchedulerThread: Error
   WriteTo:
     - Name: Console
       Args:
