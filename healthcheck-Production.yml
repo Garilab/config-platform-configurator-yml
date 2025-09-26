@@ -2,7 +2,7 @@ Spring:
   Application:
     Name: healthcheck
 ConnectionStrings:
-  CoreConnection: "Server=sqlserver-service.default.svc.cluster.local;Database=CORE;User Id=sa;Password=Abc..1234567890;Connection Timeout=30;Pooling=true;Application Name=Common;Encrypt=False;TrustServerCertificate=True;"
+  CoreConnection: "Server=sqlserver-service.app.svc.cluster.local;Database=CORE;User Id=sa;Password=Abc..1234567890;Connection Timeout=30;Pooling=true;Application Name=Common;Encrypt=False;TrustServerCertificate=True;"
 HealthChecks-UI:
   HealthChecks:
     - Name: Common Service
