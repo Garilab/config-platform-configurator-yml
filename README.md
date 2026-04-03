@@ -1,4 +1,4 @@
-# 🛠️ Config
+# 🛠️ Configuration
 
 Acà se encuentran todas las configuraciones de los aplicactivos.
 
